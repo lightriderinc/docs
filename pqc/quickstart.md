@@ -4,37 +4,68 @@ title: Quickstart
 
 # Quickstart
 
-Build the Veloce agent, run it locally, and make your first ML-KEM and ML-DSA calls.
+Pick the path that matches what you want to do.
 
-> Building and testing is currently supported on Linux x86-64.
+| Goal | Path |
+| --- | --- |
+| Scan a Windows or macOS computer and read the result in an app | [Veloce Desktop](#veloce-desktop-windows-and-macos) |
+| Run the agent, the CLI, and the Python SDK | [Linux release](#linux-release-agent-cli-and-python-sdk) |
+| Build from source | [Build from source](#build-from-source) |
 
-## Build and test everything
+Downloads are on the [Veloce releases page](https://github.com/lightriderinc/Veloce/releases). Each download has a `SHA256SUMS-<platform>.txt` file; verify it before you install.
 
+::: info Versions
+Release 1.2.0 is the current download. Items marked **1.3** on these pages arrive with the next release.
+:::
+
+## Veloce Desktop (Windows and macOS)
+
+1. Download the installer for your system: the `.msi` (or the portable `.zip`) for Windows x86-64, or the `.dmg` for macOS.
+2. Install and open Veloce. Current builds are not signed with a publisher certificate, so the system asks once for confirmation:
+   - **Windows:** on the SmartScreen message choose **More info**, then **Run anyway**.
+   - **macOS:** open **System Settings**, **Privacy & Security**, and click **Open Anyway** next to Veloce.
+3. Open the **qSearch** page. In release 1.3, paste your Light Rider API key and click **Activate** (see [API key](/pqc/desktop#api-key)); discovery of the computer then starts by itself.
+4. Use **Add folder** to include your project folders.
+5. Read the result on the page, or click **Open report folder** for the report files.
+
+The Windows and macOS downloads contain qSearch only. The **Dashboard** then reads `Veloce agent is not running` and the **Key exchange** page reads `Not available`. That is expected. For the agent, use the Linux release.
+
+## Linux release (agent, CLI, and Python SDK)
+
+The Linux x86-64 release is ready to run after extraction. It contains the agent, the CLI, qSearch, the FIPS module and the PQC provider as object code, and the Python SDK wheel. No compiler is needed.
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS-linux-x86_64.txt
+tar -xzf veloce-<version>-linux-x86_64.tar.gz
+cd veloce-<version>-linux-x86_64
+bin/veloce-fire-up
 ```
-bash scripts/run_gates.sh
+
+`veloce-fire-up` writes its state to `~/.veloce`, starts the agent, and runs the status and self-test checks. A successful start prints `"approved_mode":true` and ends with `veloce-fire-up: running as PID ...`.
+
+The Linux release can also be used inside WSL2 on Windows (Ubuntu 22.04 or later). That configuration is not part of Light Rider's test matrix.
+
+If the processor or virtual machine does not expose RDSEED, the agent refuses to start. `VELOCE_ENTROPY_SOURCE=os-drbg bin/veloce-fire-up` selects operating system random output instead; the agent then reports that source with no security-strength claim.
+
+### Use the CLI
+
+```bash
+bin/veloce status
+bin/veloce validation
+bin/veloce self-test
+bin/veloce cbom cyclonedx
+bin/veloce scan /path/to/codebase
 ```
 
-This builds the wolfCrypt FIPS module from the licensed bundle (`vendor/wolfssl`), builds the PQC provider, the agent, qSearch, and the CLI, generates `~/.veloce/agent.json`, and runs the release-gate battery. Expect `ALL GATES GREEN`.
+### Use the Python SDK
 
-To force a clean rebuild:
+The SDK is pure Python. No cryptographic code runs in your process; every call executes inside the local agent.
 
+```bash
+pip install veloce_pqc-*.whl
 ```
-FORCE_REBUILD=1 bash scripts/run_gates.sh
-```
-
-## Run the agent
-
-```
-python3 scripts/gen_config.py
-build/bin/veloce-agent --config ~/.veloce/agent.json &
-```
-
-## Use the Python SDK
-
-The SDK is pure Python — no cryptographic code runs in-process. Every call executes inside the local agent over an authenticated IPC channel.
 
 ```python
-import sys; sys.path.insert(0, "python")   # or: pip install build/dist/*.whl
 import veloce
 
 veloce.initialize()
@@ -50,29 +81,47 @@ assert veloce.mldsa_verify(sk.public_key, b"msg", sig)
 veloce.export_cbom(format="cyclonedx", path="cbom.cdx.json")
 ```
 
-Set `VELOCE_SOCKET` to point the SDK at a non-default agent socket path.
+Set `VELOCE_SOCKET` to point the SDK and the CLI at a non-default agent socket.
 
-## Use the CLI
+### Run qSearch directly
 
-```
-build/bin/veloce status
-build/bin/veloce validation
-build/bin/veloce self-test
-build/bin/veloce cbom cyclonedx
-build/bin/veloce scan /path/to/codebase
+```bash
+bin/qsearch scan /path/to/codebase --out qsearch-out
+bin/qsearch system --out host-inventory
+bin/qsearch auto --root /path/to/codebase --out discovery    # 1.3
 ```
 
-## Run qSearch directly
+See [Cryptographic discovery](/pqc/discovery) for what each mode covers and the reports it writes.
 
-```
-build/bin/qsearch scan /path/to/codebase --out qsearch-out
-build/bin/qsearch system --out host-inventory
+### Open the desktop interface
+
+**1.3.** The Linux release also carries the desktop interface:
+
+```bash
+bin/veloce-desktop
 ```
 
-See [Cryptographic discovery](/pqc/discovery) for what each mode inventories and the report formats produced.
+It opens a window, or prints a local address to open in a browser. With the agent running, the dashboard shows live status and the key-exchange page is available.
+
+### Stop
+
+```bash
+kill "$(cat "$HOME/.veloce/agent.pid")"
+```
+
+## Build from source
+
+Building the FIPS module requires a wolfSSL commercial FIPS license and the licensed source bundle, which Light Rider does not distribute. Licensees build and test on Linux x86-64 with one command:
+
+```bash
+bash scripts/run_gates.sh
+```
+
+It builds the FIPS module, the PQC provider, the agent, qSearch, and the CLI, and runs the release gate battery. Expect `ALL GATES GREEN`. Everyone else should use the release downloads above.
 
 ## Next steps
 
-- [SDK & CLI reference](/pqc/sdk-reference) — every Python function and CLI command.
-- [Cryptographic discovery](/pqc/discovery) — scan and system inventory modes, report formats, and CBOM.
-- [What is Light Rider PQC?](/pqc/introduction) — the design points behind the agent model.
+- [Veloce Desktop](/pqc/desktop): the three pages in detail.
+- [Cryptographic discovery](/pqc/discovery): scan modes, priorities, and report formats.
+- [Key exchange between two computers](/pqc/key-exchange): run ML-KEM-768 between two machines.
+- [SDK & CLI reference](/pqc/sdk-reference): every Python function and CLI command.
