@@ -211,6 +211,17 @@ export default defineConfig({
           ],
         },
         {
+          text: "Veloce Desktop",
+          collapsed: true,
+          items: [
+            { text: "Veloce Desktop", link: "/pqc/desktop" },
+            {
+              text: "Key exchange between two computers",
+              link: "/pqc/key-exchange",
+            },
+          ],
+        },
+        {
           text: "Discover & inventory",
           collapsed: true,
           items: [{ text: "Cryptographic discovery", link: "/pqc/discovery" }],
