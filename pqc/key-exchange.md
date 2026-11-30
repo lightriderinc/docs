@@ -4,48 +4,52 @@ title: Key exchange between two computers
 
 # Key exchange between two computers
 
-One ML-KEM-768 (FIPS 203) key exchange between two computers with Veloce Desktop. Result: the same 32-byte secret on both computers.
+This page specifies one ML-KEM-768 (FIPS 203) key encapsulation exchange between two hosts that run Veloce Desktop. On completion, both hosts hold an identical 32-byte shared secret.
 
 ::: info Version
-This page describes Veloce Desktop 1.3.
+The description applies to Veloce Desktop 1.3.
 :::
 
-## How it works
+## Protocol
 
-Each computer is one party. Two text messages are transferred between the computers by any channel: chat, email, shared folder, or USB drive.
+Two parties participate: the **initiator** and the **responder**. Two messages are transferred between the hosts over an arbitrary channel (chat, email, shared directory, removable storage).
 
-| Step | Starting computer | Responding computer |
+| Step | Party | Operation | Output |
+| --- | --- | --- | --- |
+| 1 | Initiator | `(pk, sk) ← KeyGen()` | Public-key message containing `pk` (1184 bytes) |
+| 2 | Responder | `(c, K) ← Encaps(pk)` | Ciphertext message containing `c` (1088 bytes) |
+| 3 | Initiator | `K ← Decaps(sk, c)` | Shared secret `K` (32 bytes) |
+| 4 | Both | `code ← SHA-256("veloce-kex-confirm/1" ‖ K)`, first 48 bits | Confirmation code |
+
+**Message encoding.** `VELOCE-KEX1.<kind>.<payload>.<check>`, where `kind` is `PK` or `CT`, `payload` is the base64url encoding of the value, and `check` is the first 32 bits of the SHA-256 digest of the value.
+
+**Confirmation.** Identical confirmation codes on both hosts establish that both parties derived the same secret `K`. Differing codes indicate a failed exchange, which is to be repeated.
+
+## Procedure
+
+The **Key exchange** page is opened on both hosts.
+
+| Step | Host | Action |
 | --- | --- | --- |
-| 1 | Creates a key pair and sends the **public-key message**. | |
-| 2 | | Creates the secret and sends back the **ciphertext message**. |
-| 3 | Derives the same secret. | |
-| 4 | Shows a confirmation code. | Shows a confirmation code. |
+| 1 | Initiator | Select **Start**, then **Create key pair**. |
+| 2 | Initiator | Transfer the public-key message: **Copy**, or **Save file** (`veloce-public-key.txt`). |
+| 3 | Responder | Select **Respond**. Enter the message in field 1 (paste, or **Open file**). Select **Create reply**. |
+| 4 | Responder | Transfer the ciphertext message: **Copy**, or **Save file** (`veloce-ciphertext.txt`). |
+| 5 | Initiator | Enter the message in field 2 (paste, or **Open file**). Select **Derive secret**. |
+| 6 | Both | Compare the confirmation codes, for example `B69B-996A-B8D3`. |
 
-## Run the exchange
+Each key pair serves one exchange.
 
-Open the **Key exchange** page on both computers.
+## Error conditions
 
-1. **Starting computer:** select **Start** and click **Create key pair**.
-2. Click **Copy** and send the text to the other computer, or click **Save file** and deliver `veloce-public-key.txt`.
-3. **Responding computer:** select **Respond**. Paste the text into box 1, or click **Open file**. Click **Create reply**.
-4. Click **Copy** or **Save file** (`veloce-ciphertext.txt`) and send it back.
-5. **Starting computer:** paste the text into box 2, or click **Open file**. Click **Derive secret**.
-6. **Compare the confirmation codes** on the two screens, for example `B69B-996A-B8D3`.
+| Message | Cause | Resolution |
+| --- | --- | --- |
+| `The message is incomplete or was altered; copy it again.` | The check value does not match the payload. | Transfer the complete message again. |
+| `A ciphertext message is expected here.` | A public-key message was entered in field 2. | Enter the responder's message. |
+| `This text is not a Veloce key-exchange message.` | The input does not conform to the message encoding. | Enter a message with the prefix `VELOCE-KEX1`. |
+| `The agent no longer holds this key pair. Create a new one.` | The key pair of step 1 has been released. | Repeat the procedure from step 1. |
 
-Equal codes confirm that both computers hold the same secret. If the codes differ, run the exchange again.
+## Related pages
 
-## Messages you may see
-
-| Message | Action |
-| --- | --- |
-| `The message is incomplete or was altered; copy it again.` | Copy the whole text again. |
-| `A ciphertext message is expected here.` | Paste the reply from the other computer into this box. |
-| `This text is not a Veloce key-exchange message.` | Paste a message that begins with `VELOCE-KEX1`. |
-| `The agent no longer holds this key pair. Create a new one.` | Click **Create key pair** and start again. |
-
-Each key pair is used for one exchange.
-
-## Next steps
-
-- [Veloce Desktop](/pqc/desktop): the three pages.
+- [Veloce Desktop](/pqc/desktop): specification of the three pages.
 - [SDK & CLI reference](/pqc/sdk-reference): the `kex-` commands.

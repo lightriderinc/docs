@@ -4,59 +4,61 @@ title: Cryptographic discovery
 
 # Cryptographic discovery
 
-qSearch finds the cryptography on a computer and in project folders, assigns a migration priority to each asset, and writes audit reports.
+qSearch identifies the cryptographic assets on a host and in designated directories, assigns a migration priority to each asset, and produces audit reports.
 
-## What is scanned
+## Scope
 
-| Scope | Content |
+| Domain | Objects examined |
 | --- | --- |
-| The computer | Installed cryptographic libraries, system cryptography policy, and certificate stores. |
-| Folders you add | Source code, configuration files, and certificate and key files. |
+| Host | Installed cryptographic libraries, system cryptography policy, certificate stores. |
+| Designated directories | Source code, configuration files, certificate and key files. |
 
-Skipped: media, archives, programs, office documents, and dependency and build folders (`node_modules`, `site-packages`, `target`, `dist`).
+Excluded from the directory scan: media, archives, executables, office documents, and dependency and build directories (`node_modules`, `site-packages`, `target`, `dist`).
 
-## Priority
+## Classification
 
-| Priority | Rule |
+| Class | Criterion |
 | --- | --- |
-| **P1** | Quantum-vulnerable and protects confidentiality: key establishment, encrypted connections, or stored key material. Traffic recorded today can be decrypted later. |
-| **P2** | Quantum-vulnerable signatures and authentication. |
-| **P3** | Legacy algorithms such as 3DES, RC4, and MD5, and items to review. |
+| **P1** | Quantum-vulnerable asset that protects confidentiality: key establishment, encrypted connections, or stored key material. Recorded traffic is exposed to later decryption. |
+| **P2** | Quantum-vulnerable signature or authentication mechanism. |
+| **P3** | Legacy algorithm (3DES, RC4, MD5) or asset subject to review. |
 
-## Replacement
+## Replacement mapping
 
-| Use | Replacement |
+| Function | Replacement |
 | --- | --- |
-| Key establishment or encrypted connections | ML-KEM-768, with `X25519MLKEM768` for TLS 1.3 |
-| Signatures or authentication | ML-DSA-65 |
+| Key establishment, encrypted connections | ML-KEM-768; `X25519MLKEM768` for TLS 1.3 |
+| Signature, authentication | ML-DSA-65 |
 | 3DES, RC4 | AES-256-GCM |
 | MD5 | SHA-384 |
 
-## PQC readiness
+## Readiness metric
 
-The number of post-quantum findings divided by the sum of post-quantum and quantum-vulnerable findings.
+`R = N_pq / (N_pq + N_qv)`
 
-## Reports
+`N_pq` is the number of findings that use post-quantum algorithms, and `N_qv` the number of quantum-vulnerable findings. `R` is reported as a percentage.
+
+## Output artifacts
 
 **Open report folder** in Veloce Desktop opens `Documents/Veloce Reports/automatic`.
 
-| File | Format | Purpose |
+| File | Format | Content |
 | --- | --- | --- |
-| `findings.json` | JSON | All findings. |
-| `findings.csv` | CSV | Findings as a table. |
-| `cbom.cdx.json` | CycloneDX 1.6 | Cryptographic bill of materials. |
-| `evaluation.json` | JSON | Assets with priority, replacement, and readiness. |
-| `m2302-inventory.json` | JSON | Inventory for OMB M-23-02 reporting. |
+| `findings.json` | JSON | Complete set of findings. |
+| `findings.csv` | CSV | Findings in tabular form. |
+| `cbom.cdx.json` | CycloneDX 1.6 | Cryptographic bill of materials (CBOM). |
+| `evaluation.json` | JSON | Assets with priority, replacement, and readiness metric. |
+| `m2302-inventory.json` | JSON | Inventory in the structure required by OMB M-23-02. |
 | `executive-summary.txt` | Text | Summary for non-technical readers. |
-| `workbook-discovery-findings.csv` | CSV | For the "Discovery Findings" sheet of the Light Rider CBOM workbook. |
-| `workbook-scanning-log.csv` | CSV | For the "Scanning Log" sheet of the same workbook. |
+| `workbook-discovery-findings.csv` | CSV | Input for the "Discovery Findings" sheet of the Light Rider CBOM workbook. |
+| `workbook-scanning-log.csv` | CSV | Input for the "Scanning Log" sheet of the same workbook. |
 
-## Policy
+## Relation to policy
 
-U.S. federal directives on the post-quantum transition, from OMB M-23-02 through Executive Order 14412, require an inventory before migration. The CycloneDX CBOM and `m2302-inventory.json` are built for that reporting. See [U.S. Quantum Policy](/pqc/policy).
+U.S. federal directives on the post-quantum transition, from OMB M-23-02 to Executive Order 14412, require a cryptographic inventory prior to migration. The CycloneDX CBOM and `m2302-inventory.json` correspond to that requirement (see [U.S. Quantum Policy](/pqc/policy)).
 
-## Next steps
+## Related pages
 
 - [Veloce Desktop](/pqc/desktop): the qSearch page.
-- [Quickstart](/pqc/quickstart): installation and first scan.
+- [Quickstart](/pqc/quickstart): installation and initial scan.
 - [SDK & CLI reference](/pqc/sdk-reference): `qsearch` commands.

@@ -6,7 +6,7 @@ title: U.S. Quantum Policy
 
 Federal directives on the transition to quantum-safe cryptography and their effect on companies operating in the United States.
 
-## Why this matters
+## Context
 
 Quantum computing advances are creating new risk for cryptography, communications, AI systems, critical infrastructure, and national security systems. U.S. federal policy is moving from research funding toward binding timelines: agencies and, increasingly, the contractors and critical-infrastructure operators they depend on are being directed to inventory their cryptography and migrate to NIST's post-quantum algorithms. The directives below are the current U.S. baseline.
 
@@ -40,7 +40,7 @@ Establishes cybersecurity governance for National Security Systems (NSS), includ
 
 Ties AI infrastructure security to the same modernization: the compute, data, and communications paths behind AI systems fall under the same cryptographic-inventory and migration expectations.
 
-## Preparing your organization
+## Organizational preparation
 
 - **Inventory.** A cryptographic bill of materials (CBOM) covering source code, dependencies, certificates, and running services is the starting point every directive above assumes. See [Cryptographic discovery](/pqc/discovery).
 - **Algorithms.** ML-KEM-768 (key encapsulation) and ML-DSA-65 (signatures) are the NIST-standardized algorithms these directives point toward. See [What is Light Rider PQC?](/pqc/introduction).
@@ -51,8 +51,8 @@ Ties AI infrastructure security to the same modernization: the compute, data, an
 
 Light Rider tracks equivalent policy in Canada, the European Union and member states, the United Kingdom, and Asia-Pacific on the [Quantum Policy Center](https://www.lightriderinc.com/quantum-policy-center), alongside international standards bodies (NIST, IETF, ETSI, GSMA, the PQC Coalition). This page focuses on the U.S. federal baseline; consult the policy center for a jurisdiction-by-jurisdiction view.
 
-## Next steps
+## Related pages
 
-- [What is Light Rider PQC?](/pqc/introduction): Veloce and these requirements.
-- [Cryptographic discovery](/pqc/discovery): the inventory these directives require.
-- [Quickstart](/pqc/quickstart): installation and first scan.
+- [What is Light Rider PQC?](/pqc/introduction): system overview.
+- [Cryptographic discovery](/pqc/discovery): the inventory required by these directives.
+- [Quickstart](/pqc/quickstart): installation and initial scan.

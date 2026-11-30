@@ -4,31 +4,39 @@ title: Quickstart
 
 # Quickstart
 
-Installation and first scan of Veloce Desktop.
+This page specifies the installation of Veloce Desktop and the execution of an initial discovery scan.
 
 ::: info Version
-This guide describes Veloce Desktop 1.3. Release 1.2.0 is the current download.
+The procedure applies to Veloce Desktop 1.3. Release 1.2.0 is the current distribution.
 :::
 
-## 1. Download
+## 1. Distribution files
 
-Files are on the [Veloce releases page](https://github.com/lightriderinc/Veloce/releases).
+The files are published on the [Veloce releases page](https://github.com/lightriderinc/Veloce/releases). Each file is accompanied by a SHA-256 checksum list, `SHA256SUMS-<platform>.txt`.
 
-| System | File |
+| Operating system | File |
 | --- | --- |
 | Windows 10 and 11, x86-64 | `veloce-<version>-windows-x86_64.msi` |
 | macOS 13 or later | `veloce-<version>-macos-arm64.dmg` |
 | Linux x86-64 | `veloce-<version>-linux-x86_64.tar.gz` |
 
-Checksums: `SHA256SUMS-<platform>.txt` on the same page.
+## 2. Installation
 
-## 2. Install and open
+**Windows**
 
-**Windows.** Run the MSI and open **Veloce Desktop** from the Start menu. On the SmartScreen message choose **More info**, then **Run anyway**.
+1. Execute the MSI installer.
+2. Start **Veloce Desktop** from the Start menu.
+3. At the SmartScreen prompt, select **More info**, then **Run anyway**.
 
-**macOS.** Open the DMG and drag Veloce to Applications. On first launch open **System Settings**, **Privacy & Security**, and click **Open Anyway** next to Veloce.
+**macOS**
 
-**Linux.** Extract the archive, start the agent, then start the application:
+1. Open the DMG and copy Veloce to Applications.
+2. At first launch, open **System Settings**, **Privacy & Security**, and select **Open Anyway** for Veloce.
+
+**Linux**
+
+1. Extract the archive.
+2. Start the agent, then the application:
 
 ```bash
 tar -xzf veloce-<version>-linux-x86_64.tar.gz
@@ -37,21 +45,27 @@ bin/veloce-fire-up
 bin/veloce-desktop
 ```
 
-## 3. Enter your API key
+## 3. Activation
 
-Open the **qSearch** page, paste your Light Rider API key, and click **Activate**. Create a key on the [Developers page](https://entropy.lightriderinc.com/developers).
+1. Obtain a Light Rider API key from the [Developers page](https://entropy.lightriderinc.com/developers).
+2. Open the **qSearch** page, enter the key, and select **Activate**.
 
-## 4. Scan
+## 4. Discovery scan
 
-Discovery of the computer starts when the key is active. **Add folder** includes a project folder. **Scan now** starts a new scan.
+Discovery of the host begins upon activation.
 
-## 5. Read the result
+| Control | Effect |
+| --- | --- |
+| **Add folder** | Adds a directory to the scan scope. |
+| **Scan now** | Initiates a scan. |
 
-The qSearch page lists each asset with its priority and replacement. **Open report folder** opens the report files.
+## 5. Results
 
-## Next steps
+The qSearch page lists each cryptographic asset with its priority and replacement algorithm. **Open report folder** opens the directory that contains the output artifacts.
 
-- [Veloce Desktop](/pqc/desktop): the three pages.
-- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
-- [Key exchange between two computers](/pqc/key-exchange): procedure.
+## Related pages
+
+- [Veloce Desktop](/pqc/desktop): specification of the three pages.
+- [Cryptographic discovery](/pqc/discovery): scope, classification, and output artifacts.
+- [Key exchange between two computers](/pqc/key-exchange): protocol and procedure.
 - [SDK & CLI reference](/pqc/sdk-reference): command line and Python SDK.

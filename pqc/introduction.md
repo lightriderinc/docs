@@ -4,34 +4,37 @@ title: What is Light Rider PQC?
 
 # What is Light Rider PQC?
 
-Light Rider PQC is Veloce. It finds the cryptography on your computers that a quantum computer can break, ranks what to migrate first, and shows the post-quantum algorithms that replace it.
+Light Rider PQC (Veloce) is a system for cryptographic discovery and post-quantum migration. It identifies cryptographic assets that are vulnerable to a cryptanalytically relevant quantum computer (CRQC), assigns each asset a migration priority, and provides the post-quantum algorithms standardized by NIST.
 
-## Veloce Desktop
+## Components of Veloce Desktop
 
-| Page | What it does |
+| Page | Function |
 | --- | --- |
-| **Dashboard** | Shows whether the cryptographic module on this computer is working. |
-| **qSearch** | Finds cryptography on the computer and in your project folders, ranks every asset from P1 to P3, and recommends a replacement. |
-| **Key exchange** | Runs an ML-KEM-768 key exchange between two computers. |
+| **Dashboard** | Reports the operational state of the cryptographic module on the host. |
+| **qSearch** | Performs cryptographic discovery on the host and in designated directories, classifies each asset by priority (P1 to P3), and specifies a replacement algorithm. |
+| **Key exchange** | Executes an ML-KEM-768 key encapsulation exchange between two hosts. |
 
-## Downloads
+## Distribution
 
-| System | File | Pages available |
+| Operating system | Format | Pages provided |
 | --- | --- | --- |
-| Windows 10 and 11, x86-64 | `.msi` or `.zip` | qSearch |
+| Windows 10 and 11, x86-64 | `.msi`, `.zip` | qSearch |
 | macOS 13 or later | `.dmg` | qSearch |
 | Linux x86-64 | `.tar.gz` | Dashboard, qSearch, Key exchange |
 
-## Cryptography
+## Cryptographic basis
 
-- **Classical algorithms and random generator:** wolfCrypt v5.2.1, FIPS 140-3 certificate #4718.
-- **Post-quantum:** ML-KEM-768 (FIPS 203) and ML-DSA-65 (FIPS 204), provided beside the FIPS 140-3 boundary.
-- **Compliance:** compare your operating system and processor with the tested configurations listed on certificate #4718.
+| Element | Specification |
+| --- | --- |
+| Classical algorithms and random bit generator | wolfCrypt v5.2.1, FIPS 140-3 certificate #4718 |
+| Key encapsulation | ML-KEM-768 (FIPS 203), implemented adjacent to the FIPS 140-3 module boundary |
+| Digital signature | ML-DSA-65 (FIPS 204), implemented adjacent to the FIPS 140-3 module boundary |
+| Conformance | The operating system and processor are to be compared with the tested configurations listed on certificate #4718 |
 
-## Next steps
+## Related pages
 
-- [Quickstart](/pqc/quickstart): installation and first scan.
-- [Veloce Desktop](/pqc/desktop): the three pages.
-- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
-- [Key exchange between two computers](/pqc/key-exchange): procedure.
+- [Quickstart](/pqc/quickstart): installation and initial scan.
+- [Veloce Desktop](/pqc/desktop): specification of the three pages.
+- [Cryptographic discovery](/pqc/discovery): scope, classification, and output artifacts.
+- [Key exchange between two computers](/pqc/key-exchange): protocol and procedure.
 - [U.S. Quantum Policy](/pqc/policy): federal directives.

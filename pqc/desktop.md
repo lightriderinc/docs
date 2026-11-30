@@ -4,86 +4,88 @@ title: Veloce Desktop
 
 # Veloce Desktop
 
-Veloce Desktop has three pages: **Dashboard**, **qSearch**, and **Key exchange**.
+Veloce Desktop comprises three pages: **Dashboard**, **qSearch**, and **Key exchange**. This page defines the indicators and controls of each.
 
 ::: info Version
-This page describes Veloce Desktop 1.3. Release 1.2.0 is the current download.
+The description applies to Veloce Desktop 1.3. Release 1.2.0 is the current distribution.
 :::
 
 ## Dashboard
 
-The dashboard shows whether the cryptographic module on this computer is working.
+The dashboard reports the operational state of the cryptographic module on the host.
 
-| Item | Meaning |
+| Indicator | Definition |
 | --- | --- |
-| Status line | `FIPS mode is on`, `FIPS mode is off`, or `Veloce agent is not running`. |
-| FIPS module | `Verified`: the module passed its integrity check and self-tests. |
-| Entropy | `Healthy`: the random source passes its health tests. |
-| Post-quantum algorithms | `Ready`: ML-KEM-768 and ML-DSA-65 passed their self-test. |
-| Operating environment | The system of this computer, to compare with certificate #4718. |
-| Cloud entropy | A switch. See [Cloud entropy](#cloud-entropy). |
+| Status line | One of `FIPS mode is on`, `FIPS mode is off`, `Veloce agent is not running`. |
+| FIPS module | `Verified`: the integrity check and the self-tests of the module have passed. |
+| Entropy | `Healthy`: the entropy source passes the SP 800-90B health tests. |
+| Post-quantum algorithms | `Ready`: the ML-KEM-768 and ML-DSA-65 self-tests have passed. |
+| Operating environment | The operating system and processor of the host, for comparison with certificate #4718. |
+| Cloud entropy | State of the cloud entropy input (see [Cloud entropy](#cloud-entropy)). |
 
-**Run self-tests** repeats the checks on demand. **Details** shows the module file, its SHA-256, and the last self-test result.
+| Control | Effect |
+| --- | --- |
+| **Run self-tests** | Repeats the module, entropy, and post-quantum self-tests. |
+| **Details** | Displays the module file name, its SHA-256 digest, and the result of the most recent self-test. |
 
 ## qSearch
 
-### API key
+### Activation
 
-Paste your Light Rider API key and click **Activate**. Create a key on the [Developers page](https://entropy.lightriderinc.com/developers).
+qSearch is activated with a Light Rider API key, issued on the [Developers page](https://entropy.lightriderinc.com/developers). The key is validated at activation and once every 24 hours. Without network access, a validated key remains active for 30 days.
 
-| Control | Action |
+| Control | Effect |
 | --- | --- |
-| **Check now** | Checks the key with Light Rider again. |
-| **Remove key** | Deletes the key and locks qSearch. |
+| **Activate** | Validates and stores the key. |
+| **Check now** | Repeats the validation. |
+| **Remove key** | Deletes the key and deactivates qSearch. |
 
-The key is checked once a day. Offline, an accepted key stays active for 30 days.
+### Discovery
 
-### Scan
+Discovery is executed at application start and every 24 hours thereafter. The scope comprises the host and all designated directories.
 
-Discovery starts when the application opens and repeats daily. It covers the computer and every folder you add.
-
-| Control | Action |
+| Control | Effect |
 | --- | --- |
-| **Add folder** | Adds a project folder to every scan. |
-| **Scan now** | Starts a scan immediately. |
+| **Add folder** | Adds a directory to the scope. |
+| **Scan now** | Initiates a scan. |
 | **Open report folder** | Opens `Documents/Veloce Reports/automatic`. |
 
-### Result
+### Results
 
-| Element | Meaning |
+| Element | Definition |
 | --- | --- |
-| PQC readiness | The share of findings that already use post-quantum algorithms. |
-| Quantum-vulnerable | Findings that a quantum computer can break. |
-| Migrate first (P1) | Vulnerable assets that protect confidentiality. |
-| PQC-ready | Findings that use ML-KEM or ML-DSA. |
-| Cryptographic assets (CBOM) | One row per algorithm, library, certificate, or key: priority, where it was seen, and the replacement. |
-| Not covered | Locations the scan could not read. |
-| All findings | Every finding with its file and line. |
+| PQC readiness | Proportion of findings that use post-quantum algorithms (see [Cryptographic discovery](/pqc/discovery#readiness-metric)). |
+| Quantum-vulnerable | Number of findings breakable by a CRQC. |
+| Migrate first (P1) | Number of vulnerable assets that protect confidentiality. |
+| PQC-ready | Number of findings that use ML-KEM or ML-DSA. |
+| Cryptographic assets (CBOM) | One record per algorithm, library, certificate, or key: priority, occurrences, and replacement. |
+| Not covered | Locations that the scan was unable to read. |
+| All findings | Individual findings with file and line. |
 
-### Priority
+### Priority classes
 
-| Priority | Meaning |
+| Class | Definition |
 | --- | --- |
-| **P1** | Protects confidentiality: key establishment, encrypted connections, stored keys. Migrate first. |
-| **P2** | Signatures and authentication. |
-| **P3** | Legacy algorithms and items to review. |
+| **P1** | Quantum-vulnerable assets that protect confidentiality: key establishment, encrypted connections, stored key material. |
+| **P2** | Quantum-vulnerable signatures and authentication. |
+| **P3** | Legacy algorithms and assets subject to review. |
 
 ## Key exchange
 
-Runs one ML-KEM-768 key exchange between this computer and a second computer. See [Key exchange between two computers](/pqc/key-exchange).
+The page executes one ML-KEM-768 key encapsulation exchange between the host and a second host. The protocol and procedure are specified in [Key exchange between two computers](/pqc/key-exchange).
 
 ## Cloud entropy
 
-The **Cloud entropy** switch on the dashboard adds signed randomness from the Light Rider entropy service to the random generator. It is off by default.
+The **Cloud entropy** switch enables an additional input to the random bit generator: signed random data from the Light Rider entropy service. The default state is off.
 
-| State line | Meaning |
+| State | Definition |
 | --- | --- |
-| `Connecting` | The first packet is being fetched. |
-| `Connected, last packet <n> s ago` | Packets are arriving. |
-| `Problem: ...` | The service did not answer or refused the key. |
+| `Connecting` | The first packet has been requested. |
+| `Connected, last packet <n> s ago` | Packets are being received and verified. |
+| `Problem: ...` | The service did not respond or rejected the key. |
 
-## Next steps
+## Related pages
 
-- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
-- [Key exchange between two computers](/pqc/key-exchange): procedure.
+- [Cryptographic discovery](/pqc/discovery): scope, classification, and output artifacts.
+- [Key exchange between two computers](/pqc/key-exchange): protocol and procedure.
 - [Quickstart](/pqc/quickstart): installation.
