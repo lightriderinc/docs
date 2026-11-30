@@ -4,7 +4,7 @@ title: Quickstart
 
 # Quickstart
 
-Install Veloce Desktop and run your first scan.
+Installation and first scan of Veloce Desktop.
 
 ::: info Version
 This guide describes Veloce Desktop 1.3. Release 1.2.0 is the current download.
@@ -12,7 +12,7 @@ This guide describes Veloce Desktop 1.3. Release 1.2.0 is the current download.
 
 ## 1. Download
 
-Get the file for your system from the [Veloce releases page](https://github.com/lightriderinc/Veloce/releases).
+Files are on the [Veloce releases page](https://github.com/lightriderinc/Veloce/releases).
 
 | System | File |
 | --- | --- |
@@ -20,7 +20,7 @@ Get the file for your system from the [Veloce releases page](https://github.com/
 | macOS 13 or later | `veloce-<version>-macos-arm64.dmg` |
 | Linux x86-64 | `veloce-<version>-linux-x86_64.tar.gz` |
 
-Each file has a `SHA256SUMS-<platform>.txt` beside it for verification.
+Checksums: `SHA256SUMS-<platform>.txt` on the same page.
 
 ## 2. Install and open
 
@@ -43,15 +43,15 @@ Open the **qSearch** page, paste your Light Rider API key, and click **Activate*
 
 ## 4. Scan
 
-Discovery of the computer starts as soon as the key is active. Click **Add folder** to include your project folders, and **Scan now** to run again.
+Discovery of the computer starts when the key is active. **Add folder** includes a project folder. **Scan now** starts a new scan.
 
 ## 5. Read the result
 
-The qSearch page shows the assets found, their priority, and the recommended replacement. Click **Open report folder** for the report files.
+The qSearch page lists each asset with its priority and replacement. **Open report folder** opens the report files.
 
 ## Next steps
 
-- [Veloce Desktop](/pqc/desktop): every page explained.
-- [Cryptographic discovery](/pqc/discovery): priorities and report formats.
-- [Key exchange between two computers](/pqc/key-exchange): run ML-KEM-768 between two machines.
-- [SDK & CLI reference](/pqc/sdk-reference): the command line and the Python SDK.
+- [Veloce Desktop](/pqc/desktop): the three pages.
+- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
+- [Key exchange between two computers](/pqc/key-exchange): procedure.
+- [SDK & CLI reference](/pqc/sdk-reference): command line and Python SDK.

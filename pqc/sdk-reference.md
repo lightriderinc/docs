@@ -100,5 +100,5 @@ See [Cryptographic discovery](/pqc/discovery) for the report formats.
 
 ## Next steps
 
-- [Quickstart](/pqc/quickstart): install Veloce.
-- [Cryptographic discovery](/pqc/discovery): the reports the `qsearch` commands write.
+- [Quickstart](/pqc/quickstart): installation.
+- [Cryptographic discovery](/pqc/discovery): report formats.

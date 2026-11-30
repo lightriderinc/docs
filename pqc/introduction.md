@@ -14,8 +14,6 @@ Light Rider PQC is Veloce. It finds the cryptography on your computers that a qu
 | **qSearch** | Finds cryptography on the computer and in your project folders, ranks every asset from P1 to P3, and recommends a replacement. |
 | **Key exchange** | Runs an ML-KEM-768 key exchange between two computers. |
 
-See [Veloce Desktop](/pqc/desktop).
-
 ## Downloads
 
 | System | File | Pages available |
@@ -32,8 +30,8 @@ See [Veloce Desktop](/pqc/desktop).
 
 ## Next steps
 
-- [Quickstart](/pqc/quickstart): install Veloce Desktop and run your first scan.
-- [Veloce Desktop](/pqc/desktop): the three pages in detail.
-- [Cryptographic discovery](/pqc/discovery): what qSearch scans, how it ranks, and the reports it writes.
-- [Key exchange between two computers](/pqc/key-exchange): the step-by-step exchange.
-- [U.S. Quantum Policy](/pqc/policy): the federal directives behind the migration.
+- [Quickstart](/pqc/quickstart): installation and first scan.
+- [Veloce Desktop](/pqc/desktop): the three pages.
+- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
+- [Key exchange between two computers](/pqc/key-exchange): procedure.
+- [U.S. Quantum Policy](/pqc/policy): federal directives.

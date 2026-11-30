@@ -84,6 +84,6 @@ The **Cloud entropy** switch on the dashboard adds signed randomness from the Li
 
 ## Next steps
 
-- [Cryptographic discovery](/pqc/discovery): what is scanned and the report formats.
-- [Key exchange between two computers](/pqc/key-exchange): the step-by-step exchange.
+- [Cryptographic discovery](/pqc/discovery): scan scope, priority, and reports.
+- [Key exchange between two computers](/pqc/key-exchange): procedure.
 - [Quickstart](/pqc/quickstart): installation.

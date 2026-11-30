@@ -4,7 +4,7 @@ title: Cryptographic discovery
 
 # Cryptographic discovery
 
-qSearch finds the cryptography on a computer and in your project folders, ranks what to migrate first, and writes reports you can hand to an auditor.
+qSearch finds the cryptography on a computer and in project folders, assigns a migration priority to each asset, and writes audit reports.
 
 ## What is scanned
 
@@ -13,7 +13,7 @@ qSearch finds the cryptography on a computer and in your project folders, ranks 
 | The computer | Installed cryptographic libraries, system cryptography policy, and certificate stores. |
 | Folders you add | Source code, configuration files, and certificate and key files. |
 
-To keep scans fast, qSearch skips media, archives, programs, and office documents, and the dependency and build folders inside a project such as `node_modules`, `site-packages`, `target`, and `dist`.
+Skipped: media, archives, programs, office documents, and dependency and build folders (`node_modules`, `site-packages`, `target`, `dist`).
 
 ## Priority
 
@@ -58,5 +58,5 @@ U.S. federal directives on the post-quantum transition, from OMB M-23-02 through
 ## Next steps
 
 - [Veloce Desktop](/pqc/desktop): the qSearch page.
-- [Quickstart](/pqc/quickstart): install and run your first scan.
-- [SDK & CLI reference](/pqc/sdk-reference): `qsearch` on the command line.
+- [Quickstart](/pqc/quickstart): installation and first scan.
+- [SDK & CLI reference](/pqc/sdk-reference): `qsearch` commands.

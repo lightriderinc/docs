@@ -4,7 +4,7 @@ title: Key exchange between two computers
 
 # Key exchange between two computers
 
-Run one ML-KEM-768 (FIPS 203) key exchange between two computers with Veloce Desktop. Both computers end with the same 32-byte secret.
+One ML-KEM-768 (FIPS 203) key exchange between two computers with Veloce Desktop. Result: the same 32-byte secret on both computers.
 
 ::: info Version
 This page describes Veloce Desktop 1.3.
@@ -12,7 +12,7 @@ This page describes Veloce Desktop 1.3.
 
 ## How it works
 
-Each computer plays one party. Two text messages move between them, and you carry them yourself: chat, email, a shared folder, or a USB drive.
+Each computer is one party. Two text messages are transferred between the computers by any channel: chat, email, shared folder, or USB drive.
 
 | Step | Starting computer | Responding computer |
 | --- | --- | --- |
@@ -47,5 +47,5 @@ Each key pair is used for one exchange.
 
 ## Next steps
 
-- [Veloce Desktop](/pqc/desktop): the other pages of the application.
-- [SDK & CLI reference](/pqc/sdk-reference): the same exchange on the command line.
+- [Veloce Desktop](/pqc/desktop): the three pages.
+- [SDK & CLI reference](/pqc/sdk-reference): the `kex-` commands.
