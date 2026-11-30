@@ -4,12 +4,12 @@ title: SDK & CLI reference
 
 # SDK & CLI reference
 
-The Python SDK and command-line surface of the Veloce agent. All cryptographic operations execute inside the local agent. The Python package holds no cryptographic code, and private keys never leave the agent as anything but opaque handles.
+This page specifies the Python SDK and the command-line interface of the Veloce agent, both included in the Linux distribution. Cryptographic operations are executed within the local agent; callers hold key handles.
 
 <img src="/pqc-grid-vis-light.svg" class="light-only" alt="PQC grid visualization">
 <img src="/pqc-grid-vis-dark.svg" class="dark-only" alt="PQC grid visualization">
 
-Items marked **1.3** arrive with the next release.
+Items marked **1.3** are part of the next release.
 
 ## Python SDK
 
@@ -53,11 +53,11 @@ import veloce
 | `veloce.set_entropy_mixin(enabled)` | Turn the cloud entropy mix-in on or off. Requires the connection to be on. |
 | `veloce.generate_diagnostic_bundle(path=None)` | Write a redacted diagnostic bundle. |
 
-Set the `VELOCE_SOCKET` environment variable to point the SDK at a non-default agent socket.
+The environment variable `VELOCE_SOCKET` selects a non-default agent socket.
 
 ## CLI (`veloce`)
 
-Add `--json` before a command for machine-readable output.
+The option `--json`, placed before a command, selects machine-readable output.
 
 | Command | Description |
 | --- | --- |
@@ -80,7 +80,7 @@ Add `--json` before a command for machine-readable output.
 | `veloce kex-finish <handle> <message>` | **1.3.** Starting party: derive the secret and print the confirmation code. |
 | `veloce kex-cancel <handle>` | **1.3.** Release an unused key pair. |
 
-See [Key exchange between two computers](/pqc/key-exchange) for the `kex-` commands in use.
+The `kex-` commands are specified in [Key exchange between two computers](/pqc/key-exchange).
 
 ## CLI (`qsearch`)
 
@@ -90,19 +90,15 @@ See [Key exchange between two computers](/pqc/key-exchange) for the `kex-` comma
 | `qsearch system --out <dir>` | Inventory the cryptography present on the host. |
 | `qsearch auto [--root <dir>]... [--no-system] --out <dir>` | **1.3.** Host inventory and the named folders in one report. |
 
-See [Cryptographic discovery](/pqc/discovery) for the report formats.
+The output artifacts are specified in [Cryptographic discovery](/pqc/discovery).
 
 ## Underlying cryptography
 
 - **Classical algorithms and random generator:** wolfCrypt v5.2.1, FIPS 140-3 certificate #4718.
 - **Post-quantum:** ML-KEM-768 and ML-DSA-65, provided beside the FIPS boundary in the same agent.
-- **Seed source:** the processor's hardware entropy instruction (RDSEED) with SP 800-90B health tests. The agent fails closed when the source is unavailable.
+- **Seed source:** the processor's hardware entropy instruction (RDSEED) with SP 800-90B health tests.
 
-See the [validation statement](/pqc/introduction#validation-statement) before making a compliance claim.
+## Related pages
 
-Native C integration against the same libraries is possible for bring-up work, but the agent is the supported path for key custody, fail-closed entropy, and CBOM generation.
-
-## Next steps
-
-- [Quickstart](/pqc/quickstart): install the agent and run these calls end to end.
-- [Cryptographic discovery](/pqc/discovery): what `export_cbom()` and the `qsearch` commands produce.
+- [Quickstart](/pqc/quickstart): installation.
+- [Cryptographic discovery](/pqc/discovery): scope, classification, and output artifacts.
